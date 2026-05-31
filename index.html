@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小資日記</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="images/piggy-bank.png" alt="logo">
+            <span>小資日記</span>
+        </div>
+
+        <div class="nav-menu">
+            <a href="#home" class="nav-item active">首頁</a>
+            <a href="#expense" class="nav-item">記帳</a>
+            <a href="#analysis" class="nav-item">分析</a>
+        </div>
+
+        <button class="loginBtn">
+            <i class="fa-regular fa-user"></i>
+            登入
+        </button>
+    </nav>
+
+    <div class="container">
+        <div class="summary-tabs">
+            <button class="tab-btn active" data-target="incomeCard">收入</button>
+            <button class="tab-btn" data-target="expenseCard">支出</button>
+            <button class="tab-btn" data-target="balanceCard">餘額</button>
+        </div>
+
+        <div class="summary-container" id="home">
+            <div class="summary-card show" id="incomeCard">
+                <h2>收入</h2>
+                <p id="incomeAmount">$0</p>
+            </div>
+            <div class="summary-card" id="expenseCard">
+                <h2>支出</h2>
+                <p id="expenseAmount">$0</p>
+            </div>
+            <div class="summary-card" id="balanceCard">
+                <h2>餘額</h2>
+                <p id="balanceAmount">$0</p>
+            </div>
+        </div>
+
+        <div class="form-area" id="expense">
+            <select id="typeInput">
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+            </select>
+            <select id="categoryInput">
+                <option value="飲食">飲食</option>
+                <option value="交通">交通</option>
+                <option value="娛樂">娛樂</option>
+                <option value="購物">購物</option>
+                <option value="其他">其他</option>
+            </select>
+            <input type="number" id="amountInput" placeholder="請輸入金額">
+            <input type="date" id="dateInput">
+            <button id="addBtn">新增記帳</button>
+        </div>
+
+        <div style="max-width: 320px; margin: 0 auto; text-align: center;">
+            <select id="filterType">
+                <option value="all">全部</option>
+                <option value="income">收入</option>
+                <option value="expense">支出</option>
+            </select>
+            <input type="month" id="monthFilter">
+        </div>
+
+        <ul id="expenseList"></ul>
+
+        <div class="chart-container" id="analysis">
+            <canvas id="expenseChart"></canvas>
+        </div>
+    </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

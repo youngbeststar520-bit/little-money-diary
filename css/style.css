@@ -1,0 +1,716 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: linear-gradient(135deg, #f6f7fb, #eef1f6);
+    margin: 0;
+    color: #2b2b2b;
+
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.summary {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 20px;
+    flex: 1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: #f9fafb;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.form-area {
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.editBtn {
+    background: #f1f3f5;
+    color: #868e96;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.editBtn:hover {
+    background: #4dabf7;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.deleteBtn {
+    background: #f1f3f5;
+    color: #868e96;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+    background: #ff6b6b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.editBtn,
+.deleteBtn {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+    height: 32px;
+    /* ⭐統一高度 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background: white;
+    border-radius: 14px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+
+    transition: 0.25s;
+}
+
+.expense-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.expense-left h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.expense-left p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #888;
+}
+
+.expense-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.expense-right span {
+    font-weight: 700;
+    font-size: 16px;
+    color: #333;
+}
+
+.income {
+    color: green;
+}
+
+.expense {
+    color: crimson;
+}
+
+.chart-container {
+    width: 400px;
+    margin: 30px auto;
+}
+
+.summary-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+/*  讓卡片裡面的文字全部置中 */
+.summary-card {
+    text-align: center;
+    padding: 20px;
+    /* 順便加點內距讓卡片看起來更有分量 */
+    border-radius: 10px;
+    /* 讓卡片邊角圓潤一點點，比較好看 */
+    /* 如果你原本就有設定 .summary-card 的其他樣式，只要把 text-align: center 塞進去即可 */
+}
+
+/* 也可以順便微調裡面的文字間距，看起來更舒服 */
+.summary-card h2 {
+    margin-bottom: 8px;
+    /* 標題跟金額中間空一點點 */
+    font-size: 1.2rem;
+}
+
+.summary-card p {
+    font-size: 1.8rem;
+    /* 讓金額大大的、更醒目 */
+    font-weight: bold;
+    margin: 0;
+}
+
+.container {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+
+    background: white;
+
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    outline: none;
+}
+
+/*  重新設計新增記帳按鈕 */
+#addBtn {
+    width: 100%;
+    max-width: 300px;
+    height: 42px;
+    background-color: #4bc0c0; /* 質感青綠色 */
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;       /* 圓角讓線條更柔和 */
+    cursor: pointer;
+    transition: all 0.2s ease; /* 讓變色過程有滑順的動畫 */
+    box-shadow: 0 4px 6px rgba(75, 192, 192, 0.15); /* 微妙的陰影 */
+}
+
+/*  當滑鼠游標移上去時（Hover）變深一點 */
+#addBtn:hover {
+    background-color: #3aa6a6;
+    box-shadow: 0 6px 12px rgba(75, 192, 192, 0.25);
+    transform: translateY(-1px); /* 微幅往上飄，增加立體感 */
+}
+
+/*  當按鈕真正被手指點擊時（Active）微幅縮小，做出回饋感 */
+#addBtn:active {
+    transform: translateY(1px) scale(0.98); /* 往下壓且微縮小 */
+    box-shadow: 0 2px 4px rgba(75, 192, 192, 0.15);
+}
+
+.navbar {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 40px;
+    /* 原本24px改40px */
+
+    box-sizing: border-box;
+
+    background: white;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff8c42;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.logoBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: none;
+    border: none;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #333;
+
+    cursor: pointer;
+
+    padding: 0;
+}
+
+.logoBtn img {
+    width: 26px;
+    height: 26px;
+
+    object-fit: contain;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    background: white;
+
+    min-width: 180px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    display: block;
+
+    padding: 12px 16px;
+
+    color: #333;
+
+    text-decoration: none;
+}
+
+.dropdown-content a:hover {
+    background: #f5f5f5;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* 深色模式 */
+.dark-mode {
+    background-color: #111827;
+    color: white;
+}
+
+.dark-mode .container,
+.dark-mode .navbar,
+.dark-mode .summary-card,
+.dark-mode li {
+    background-color: #1f2937;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background-color: #374151;
+    color: white;
+    border: none;
+}
+
+.dark-mode .nav-links a {
+    color: white;
+}
+
+.dark-mode .expense-left p {
+    color: #d1d5db;
+}
+
+/* 登入按鈕 */
+.loginBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    background: transparent;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+
+    padding: 6px 12px;
+
+    font-size: 13px;
+    color: #666;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.loginBtn:hover {
+    background: #ff8c42;
+    color: white;
+    border-color: #ff8c42;
+}
+
+/* 讓記帳輸入區與篩選區的欄位都整齊劃一 */
+.form-area input,
+.form-area select,
+#filterType,
+#monthFilter {
+    width: 100%;
+    /* 讓寬度填滿父容器 */
+    max-width: 300px;
+    /* 限制最大寬度，避免在電腦畫面上變得太長 (數字可依你喜好調整) */
+    display: inline-block;
+    /* 讓它們可以並排或維持塊級彈性 */
+    box-sizing: border-box;
+    /* 確保邊框和內距不會把欄位撐大 */
+    padding: 8px 12px;
+    /* 稍微加點內距，點擊體感更好 */
+    height: 40px;
+    /* 關鍵：強迫所有欄位「高度」也一模一樣 */
+    vertical-align: middle;
+}
+
+/*  分頁按鈕外觀 */
+.summary-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background-color: #f8f9fa;
+    color: #333;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+/* 被選中的按鈕樣式 */
+.tab-btn.active {
+    background-color: #4bc0c0;
+    /* 你可以換成你喜歡的主題色 */
+    color: white;
+    border-color: #4bc0c0;
+}
+
+/*  預設把所有統計卡片藏起來 */
+.summary-container .summary-card {
+    display: none;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/*  只有加上 .show 類別的卡片才會顯示 */
+.summary-container .summary-card.show {
+    display: block;
+}
+
+/* 讓整個記帳表單區域集中並置中 */
+.form-area {
+    display: flex;
+    flex-direction: column; /* 讓所有欄位直向排列，非常整齊 */
+    align-items: center;    /* 欄位通通置中 */
+    gap: 12px;             /* 欄位跟欄位之間的間距 */
+    margin: 20px auto;
+    max-width: 320px;       /* 固定整個表單的寬度 */
+    padding: 20px;
+    background-color: #ffffff; /* 給表單一個微白底色 */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* 淡淡的文青感陰影 */
+}
+
+/*  讓表單內所有的輸入框、下拉選單也一起升級 */
+.form-area select,
+.form-area input {
+    width: 100%;            /* 寬度全部填滿 320px 的容器 */
+    height: 40px;           /* 統一高度 */
+    padding: 0 12px;        /* 舒適的內距 */
+    font-size: 15px;        /* 文字大小剛好 */
+    border: 1px solid #ddd; /* 淺色邊框 */
+    border-radius: 8px;     /* 跟按鈕一樣的圓角 */
+    box-sizing: border-box; 
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/*  當點擊輸入框時，邊框變色 */
+.form-area select:focus,
+.form-area input:focus {
+    border-color: #4bc0c0;  /* 跟按鈕顏色呼應 */
+}
+
+/*  調整按鈕的字體與大小，讓它完美融入 */
+#addBtn {
+    width: 100%;            /* 寬度跟著輸入框一模一樣 */
+    height: 42px;
+    background-color: #4bc0c0;
+    color: white;
+    font-size: 15px;        /* 稍微調小一點，比較精緻 */
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(75, 192, 192, 0.15);
+}
+
+/* 按鈕動畫保持 */
+#addBtn:hover {
+    background-color: #3aa6a6;
+    transform: translateY(-1px);
+}
+#addBtn:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+/*  下方篩選區域的排版 */
+#filterType,
+#monthFilter {
+    width: calc(50% - 6px); /* 讓兩個篩選欄位平分寬度，各佔一半 */
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #fff;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* 讓兩個篩選並排時中間有點小空隙，且整體與上方表單同寬 */
+#filterType {
+    margin-right: 8px;
+}
+
+/*  記帳歷史清單外觀優化 */
+#expenseList {
+    list-style: none;     /* 去除預設的點點 */
+    padding: 0;
+    margin: 20px auto;
+    max-width: 320px;     /* 寬度與上方表單完全一致 */
+}
+
+/* 每一個記帳項目的卡片設計 */
+.expense-item {
+    display: flex;
+    justify-content: space-between; /* 內容左右分開 */
+    align-items: center;
+    background: #fff;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 5px solid #4bc0c0; /* 左邊加一條主題色線條，質感大提升 */
+}
+
+/* 歷史清單內的文字微調 */
+.expense-left h3 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    color: #333;
+}
+.expense-left p {
+    margin: 0;
+    font-size: 12px;
+    color: #999;
+}
+.expense-right span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    text-align: right;
+    margin-bottom: 6px;
+}
+
+/*  編輯、刪除按鈕精緻化 */
+.action-buttons button {
+    padding: 3px 8px;
+    font-size: 12px;
+    border: 1px solid #ddd;
+    background: #f8f9fa;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 4px;
+    transition: all 0.2s;
+}
+.action-buttons .editBtn:hover {
+    background: #4bc0c0;
+    color: white;
+    border-color: #4bc0c0;
+}
+.action-buttons .deleteBtn:hover {
+    background: #ff6384;
+    color: white;
+    border-color: #ff6384;
+}
+
+/*  圓餅圖容器寬度控制 */
+.chart-container {
+    max-width: 320px;
+    margin: 30px auto;
+}
+
+/*  全新導覽列整體排版 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky; /* 讓導覽列固定在最上方 */
+    top: 0;
+    z-index: 1000;
+}
+
+/* 左側 Logo 調整 */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+.nav-logo img {
+    width: 28px;
+    height: 28px;
+}
+
+/*  中央選單按鈕群 */
+.nav-menu {
+    display: flex;
+    gap: 20px; /* 按鈕之間的間距 */
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #666;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 4px;
+    position: relative;
+    transition: color 0.2s;
+}
+
+/* 滑鼠移上去或被選中時的顏色（呼應你的主題色） */
+.nav-item:hover,
+.nav-item.active {
+    color: #4bc0c0;
+}
+
+/*  當被選中時，底部會出現一條精緻的橫線 (App 常見視覺) */
+.nav-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #4bc0c0;
+    border-radius: 2px;
+}
+
+/* 右側登入按鈕微調 */
+.loginBtn {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    transition: all 0.2s;
+}
+.loginBtn:hover {
+    background-color: #f5f5f5;
+    border-color: #bbb;
+}
