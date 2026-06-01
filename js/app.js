@@ -85,24 +85,14 @@ function renderExpenses() {
             <div class="expense-right">
                 <span>$${expense.amount}</span>
                 <div class="action-buttons">
-                    <button class="editBtn">編輯</button>
+                    <button class="editBtn" onclick="startEdit(${index})">編輯</button>
                     <button class="deleteBtn">刪除</button>
                 </div>
             </div> 
         </div>       
         `;
 
-        // 編輯功能
-        const editBtn = li.querySelector(".editBtn");
-        editBtn.addEventListener("click", function () {
-            categoryInput.value = expense.category;
-            amountInput.value = expense.amount;
-            dateInput.value = expense.date;
-            typeInput.value = expense.type;
 
-            editIndex = index; // 這裡有 index 了！
-            addBtn.textContent = "更新資料";
-        });
 
         // 刪除功能
         const deleteBtn = li.querySelector(".deleteBtn");
@@ -237,7 +227,7 @@ function renderChart() {
 
     const labels = Object.keys(categoryTotals);
     const data = Object.values(categoryTotals);
-    
+
     //  準備多一點顏色，免得分類太多不夠用
     const myColors = ["#FFB7B2", "#B5E2FA", "#E6C8FF", "#FFE5EC", "#FFDAC1", "#E2F0CB", "#FF9F40", "#4bc0c0"];
     const ctx = document.getElementById("expenseChart");
@@ -288,29 +278,29 @@ const backToMainBtn = document.getElementById("backToMainBtn");
 const loginForm = document.getElementById("loginForm");
 
 // 1. 點擊「登入」 隱藏主頁，顯示登入頁
-goToLoginBtn.addEventListener("click", function() {
+goToLoginBtn.addEventListener("click", function () {
     mainPage.style.display = "none";
     loginPage.style.display = "flex"; // CSS 裡是用 flex 置中
 });
 
 // 2. 點擊「返回首頁」 隱藏登入頁，顯示主頁
-backToMainBtn.addEventListener("click", function() {
+backToMainBtn.addEventListener("click", function () {
     loginPage.style.display = "none";
     mainPage.style.display = "block"; // 恢復原本的主頁顯示
 });
 
 // 3. 送出登入表單
-loginForm.addEventListener("submit", function(event) {
+loginForm.addEventListener("submit", function (event) {
     event.preventDefault(); // 防止網頁重整
-    
+
     const username = document.getElementById("username").value;
-    
+
     alert(`登入成功！歡迎回來，${username}`);
-    
+
     // 登入成功後，切換回主網頁
     loginPage.style.display = "none";
     mainPage.style.display = "block";
-    
+
     // 把右上角的登入按鈕換成使用者名字
     goToLoginBtn.innerText = ` ${username}`;
 });
@@ -327,52 +317,52 @@ const googleLoginBtn = document.getElementById("googleLoginBtn");
 const fbLoginBtn = document.getElementById("fbLoginBtn");
 
 // 1. 點擊「立即註冊」  隱藏登入區塊，顯示註冊區塊
-toRegisterLink.addEventListener("click", function(e) {
+toRegisterLink.addEventListener("click", function (e) {
     e.preventDefault(); // 防止超連結重整網頁
     loginBox.style.display = "none";
     registerBox.style.display = "block";
 });
 
 // 2. 點擊「返回登入」  隱藏註冊區塊，顯示登入區塊
-toLoginLink.addEventListener("click", function(e) {
+toLoginLink.addEventListener("click", function (e) {
     e.preventDefault();
     registerBox.style.display = "none";
     loginBox.style.display = "block";
 });
 
 // 3. 處理註冊表單送出
-registerForm.addEventListener("submit", function(event) {
+registerForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    
+
     const regUsername = document.getElementById("regUsername").value;
     const regPassword = document.getElementById("regPassword").value;
     const regPasswordConfirm = document.getElementById("regPasswordConfirm").value;
-    
+
     // 檢查兩次輸入的密碼是否一致
     if (regPassword !== regPasswordConfirm) {
         alert("錯誤：兩次輸入的密碼不一致，請重新檢查！");
         return;
     }
-    
+
     alert(`註冊成功！已自動為您登入。歡迎使用小資日記，${regUsername}！`);
-    
+
     // 註冊成功後，初始化畫面並切換回記帳主頁
     document.getElementById("loginPage").style.display = "none";
     document.getElementById("mainPage").style.display = "block";
     registerBox.style.display = "none";
     loginBox.style.display = "block"; // 確保下次進來預設是登入畫面
     registerForm.reset(); // 清空輸入欄位
-    
+
     // 更新導覽列頭像
     document.getElementById("goToLoginBtn").innerText = ` ${regUsername}`;
 });
 
 // 4. 模擬 Google 快速登入
-googleLoginBtn.addEventListener("click", function() {
+googleLoginBtn.addEventListener("click", function () {
     // 前端模擬：通常這裡會串接 Firebase Auth 或 Google API
     alert("正在連線至 Google 帳戶...");
     const mockGoogleUser = "Google_User";
-    
+
     alert("Google 授權成功！");
     document.getElementById("loginPage").style.display = "none";
     document.getElementById("mainPage").style.display = "block";
@@ -380,20 +370,35 @@ googleLoginBtn.addEventListener("click", function() {
 });
 
 // 5. 模擬 Facebook 快速登入
-fbLoginBtn.addEventListener("click", function() {
+fbLoginBtn.addEventListener("click", function () {
     alert("正在連線至 Facebook 帳戶...");
     const mockFbUser = "FB_User";
-    
+
     alert("Facebook 授權成功！");
     document.getElementById("loginPage").style.display = "none";
     document.getElementById("mainPage").style.display = "block";
     document.getElementById("goToLoginBtn").innerText = ` ${mockFbUser}`;
 });
 
+//  完美的獨立編輯功能
+window.startEdit = function (index) {
+    // 1. 從陣列抓出資料 (請確認你的陣列名稱是 expenses 喔！)
+    const expense = expenses[index];
 
+    // 2. 把資料塞回最上方的輸入框
+    document.getElementById("categoryInput").value = expense.category;
+    document.getElementById("amountInput").value = expense.amount;
+    document.getElementById("dateInput").value = expense.date;
+    document.getElementById("typeInput").value = expense.type;
 
-// themeBtn.addEventListener("click", function () {
+    // 3. 設定全域變數與按鈕文字
+    editIndex = index;
+    document.getElementById("addBtn").textContent = "更新資料";
 
-//         document.body.classList.toggle("dark-mode");
+    // 4. 平滑滾動回網頁最頂端
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+};
 
-//     });
