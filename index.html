@@ -14,80 +14,133 @@
 </head>
 
 <body>
-    <nav class="navbar">
-        <div class="nav-logo">
-            <img src="images/piggy-bank.png" alt="logo">
-            <span>小資日記</span>
-        </div>
-
-        <div class="nav-menu">
-            <a href="#home" class="nav-item active">首頁</a>
-            <a href="#expense" class="nav-item">記帳</a>
-            <a href="#analysis" class="nav-item">分析</a>
-        </div>
-
-        <button class="loginBtn">
-            <i class="fa-regular fa-user"></i>
-            登入
-        </button>
-    </nav>
-
-    <div class="container">
-        <div class="summary-tabs">
-            <button class="tab-btn active" data-target="incomeCard">收入</button>
-            <button class="tab-btn" data-target="expenseCard">支出</button>
-            <button class="tab-btn" data-target="balanceCard">餘額</button>
-        </div>
-
-        <div class="summary-container" id="home">
-            <div class="summary-card show" id="incomeCard">
-                <h2>收入</h2>
-                <p id="incomeAmount">$0</p>
+    <div id="mainPage">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <img src="images/piggy-bank.png" alt="logo">
+                <span>小資日記</span>
             </div>
-            <div class="summary-card" id="expenseCard">
-                <h2>支出</h2>
-                <p id="expenseAmount">$0</p>
+
+            <div class="nav-menu">
+                <a href="#home" class="nav-item active">首頁</a>
+                <a href="#expense" class="nav-item">記帳</a>
+                <a href="#analysis" class="nav-item">分析</a>
             </div>
-            <div class="summary-card" id="balanceCard">
-                <h2>餘額</h2>
-                <p id="balanceAmount">$0</p>
+
+            <button class="loginBtn" id="goToLoginBtn">
+                <i class="fa-regular fa-user"></i>
+                登入
+            </button>
+        </nav>
+
+        <div class="container">
+            <div class="summary-tabs">
+                <button class="tab-btn active" data-target="incomeCard">收入</button>
+                <button class="tab-btn" data-target="expenseCard">支出</button>
+                <button class="tab-btn" data-target="balanceCard">餘額</button>
             </div>
-        </div>
 
-        <div class="form-area" id="expense">
-            <select id="typeInput">
-                <option value="expense">支出</option>
-                <option value="income">收入</option>
-            </select>
-            <select id="categoryInput">
-                <option value="飲食">飲食</option>
-                <option value="交通">交通</option>
-                <option value="娛樂">娛樂</option>
-                <option value="購物">購物</option>
-                <option value="其他">其他</option>
-            </select>
-            <input type="number" id="amountInput" placeholder="請輸入金額">
-            <input type="date" id="dateInput">
-            <button id="addBtn">新增記帳</button>
-        </div>
+            <div class="summary-container" id="home">
+                <div class="summary-card show" id="incomeCard">
+                    <h2>收入</h2>
+                    <p id="incomeAmount">$0</p>
+                </div>
+                <div class="summary-card" id="expenseCard">
+                    <h2>支出</h2>
+                    <p id="expenseAmount">$0</p>
+                </div>
+                <div class="summary-card" id="balanceCard">
+                    <h2>餘額</h2>
+                    <p id="balanceAmount">$0</p>
+                </div>
+            </div>
 
-        <div style="max-width: 320px; margin: 0 auto; text-align: center;">
-            <select id="filterType">
-                <option value="all">全部</option>
-                <option value="income">收入</option>
-                <option value="expense">支出</option>
-            </select>
-            <input type="month" id="monthFilter">
-        </div>
+            <div class="form-area" id="expense">
+                <select id="typeInput">
+                    <option value="expense">支出</option>
+                    <option value="income">收入</option>
+                </select>
+                <select id="categoryInput">
+                    <option value="飲食">飲食</option>
+                    <option value="交通">交通</option>
+                    <option value="娛樂">娛樂</option>
+                    <option value="購物">購物</option>
+                    <option value="其他">其他</option>
+                </select>
+                <input type="number" id="amountInput" placeholder="請輸入金額">
+                <input type="date" id="dateInput">
+                <button id="addBtn">新增記帳</button>
+            </div>
 
-        <ul id="expenseList"></ul>
+            <div style="max-width: 320px; margin: 0 auto; text-align: center;">
+                <select id="filterType">
+                    <option value="all">全部</option>
+                    <option value="income">收入</option>
+                    <option value="expense">支出</option>
+                </select>
+                <input type="month" id="monthFilter">
+            </div>
 
-        <div class="chart-container" id="analysis">
-            <canvas id="expenseChart"></canvas>
+            <ul id="expenseList"></ul>
+
+            <div class="chart-container" id="analysis">
+                <canvas id="expenseChart"></canvas>
+            </div>
         </div>
     </div>
+    <div id="loginPage" style="display: none;">
+        
+        <div class="login-container" id="loginBox">
+            <h2>會員登入</h2>
+            <form id="loginForm">
+                <div class="input-field">
+                    <label for="username">帳號：</label>
+                    <input type="text" id="username" placeholder="請輸入帳號" required>
+                </div>
+                <div class="input-field">
+                    <label for="password">密碼：</label>
+                    <input type="password" id="password" placeholder="請輸入密碼" required>
+                </div>
+                <button type="submit" class="login-submit-btn">確定登入</button>
+            </form>
+
+            <div class="social-login-title"><span>或使用以下方式登入</span></div>
+            <div class="social-btn-group">
+                <button class="social-btn google-btn" id="googleLoginBtn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google"> Google 登入
+                </button>
+                <button class="social-btn fb-btn" id="fbLoginBtn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="FB"> Facebook 登入
+                </button>
+            </div>
+
+            <p class="switch-text">還沒有帳號？ <a href="#" id="toRegisterLink">立即註冊</a></p>
+            <button id="backToMainBtn" class="back-btn">返回首頁</button>
+        </div>
+
+        <div class="login-container" id="registerBox" style="display: none;">
+            <h2>建立新帳號</h2>
+            <form id="registerForm">
+                <div class="input-field">
+                    <label for="regUsername">電子信箱 / 帳號：</label>
+                    <input type="text" id="regUsername" placeholder="請設定您的帳號" required>
+                </div>
+                <div class="input-field">
+                    <label for="regPassword">設定密碼：</label>
+                    <input type="password" id="regPassword" placeholder="請輸入密碼" required>
+                </div>
+                <div class="input-field">
+                    <label for="regPasswordConfirm">確認密碼：</label>
+                    <input type="password" id="regPasswordConfirm" placeholder="請再次輸入密碼" required>
+                </div>
+                <button type="submit" class="login-submit-btn register-btn">註冊並登入</button>
+            </form>
+
+            <p class="switch-text">已經有帳號了？ <a href="#" id="toLoginLink">返回登入</a></p>
+        </div>
 
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="./js/app.js"></script>
 </body>

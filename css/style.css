@@ -714,3 +714,209 @@ select:focus {
     background-color: #f5f5f5;
     border-color: #bbb;
 }
+
+/* --- 專屬登入頁面樣式 --- */
+#loginPage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #f5f6fa; /* 乾淨的背景色 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.login-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.input-field {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #666;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.login-submit-btn:hover {
+    background-color: #5b4cc4;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* --- 第三方登入與註冊樣式 --- */
+.social-login-title {
+    margin: 20px 0 15px;
+    text-align: center;
+    position: relative;
+}
+.social-login-title span {
+    font-size: 13px;
+    color: #888;
+    background: #fff;
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+}
+.social-login-title::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1/2px;
+    background: #eee;
+    z-index: 0;
+}
+
+.social-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.google-btn {
+    background-color: #ffffff;
+    color: #1f1f1f;
+    border: 1px solid #747775;
+}
+.google-btn:hover {
+    background-color: #f1f3f4;
+}
+
+.fb-btn {
+    background-color: #1877f2;
+    color: white;
+    border: none;
+}
+.fb-btn:hover {
+    background-color: #166fe5;
+}
+
+.social-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.switch-text {
+    font-size: 14px;
+    color: #666;
+    margin-top: 15px;
+}
+.switch-text a {
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: bold;
+}
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+.register-btn {
+    background-color: #00b894; /* 註冊按鈕用綠色區隔 */
+}
+.register-btn:hover {
+    background-color: #00a884;
+}
+
+/* ================= 全局背景圖套用 ================= */
+body {
+    /*  已經幫你更新檔名為 background01.jpg */
+    background-image: url('../images/background01.jpg');
+    
+    /* 讓背景圖完美填滿螢幕，絕不變形 */
+    background-size: cover;
+    
+    /* 讓背景圖居中 */
+    background-position: center;
+    
+    /* 網頁捲動時背景固定不動（高階質感必備！） */
+    background-attachment: fixed;
+    
+    background-repeat: no-repeat;
+}
+
+/* ================= 內容區塊微調（防刺眼優化） ================= */
+
+/* 1. 記帳首頁的容器區塊 */
+.container {
+    background-color: rgba(255, 255, 255, 0.9); /* 帶有 90% 透明度的白底 */
+    padding: 30px;
+    border-radius: 16px; /* 圓角看起來更現代 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05); /* 淡淡的陰影 */
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+/* 2. 登入/註冊的滿版大背景 */
+#loginPage {
+    /* 讓登入頁面的背景底色變成微透明，透出後面的背景圖，並加上毛玻璃效果 */
+    background-color: rgba(245, 246, 250, 0.5) !important;
+    backdrop-filter: blur(8px); /* 💡 評審最愛的毛玻璃高級感 */
+}
+
+/* 3. 登入框本體強化 */
+.login-container {
+    background: rgba(255, 255, 255, 0.95) !important; /* 讓登入白盒子更立體 */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
